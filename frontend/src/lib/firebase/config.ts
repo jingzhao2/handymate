@@ -13,7 +13,7 @@ const firebaseConfig = {
 
 // Initialize Firebase only if it hasn't been initialized already (required for Next.js SSR)
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-const db = getFirestore(app, "google-agents-handymate");
+const db = getFirestore(app);
 const auth = getAuth(app);
 
 export { app, db, auth };

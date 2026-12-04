@@ -7,6 +7,7 @@ import { db } from "@/lib/firebase/config";
 import { collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc } from "firebase/firestore";
 import Image from "next/image";
 import { loginWithGoogle, logout } from "@/lib/firebase/auth";
+import AddProductManual from "@/components/AddProductManual";
 import { auth } from "@/lib/firebase/config";
 import { onAuthStateChanged, User } from "firebase/auth";
 
@@ -489,6 +490,7 @@ export default function Home() {
                             )}
                         </div>
                     </div>
+                    <AddProductManual />
                 </div>
                 <div className="p-4 border-t border-teal-800/50 bg-teal-950/60 text-center relative z-10">
                     <p className="text-[9px] text-teal-600/80 font-bold uppercase tracking-widest leading-relaxed">
