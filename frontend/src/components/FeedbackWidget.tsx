@@ -92,7 +92,7 @@ export default function FeedbackWidget() {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50 font-sans">
+        <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-6 z-50 font-sans">
             {/* Modal Popover */}
             {isOpen && (
                 <div id="feedback-widget-content" className="absolute bottom-16 right-0 mb-2 w-80 bg-teal-900/90 backdrop-blur-2xl border border-teal-800/50 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 origin-bottom-right">

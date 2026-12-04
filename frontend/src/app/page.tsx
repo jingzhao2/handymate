@@ -323,7 +323,7 @@ export default function Home() {
 
     if (!isAuthReady) {
         return (
-            <div className="min-h-screen bg-teal-950 text-teal-50 flex items-center justify-center">
+            <div className="min-h-dvh bg-teal-950 text-teal-50 flex items-center justify-center">
                 <span className="w-10 h-10 border-4 border-teal-800 border-t-teal-400 rounded-full animate-spin"></span>
             </div>
         );
@@ -331,7 +331,7 @@ export default function Home() {
 
     if (!authUser) {
         return (
-            <div className="min-h-screen bg-teal-950 text-teal-50 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
+            <div className="min-h-dvh bg-teal-950 text-teal-50 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[120px] pointer-events-none bg-teal-500/10" />
                 <div className="max-w-md w-full bg-teal-900/40 backdrop-blur-3xl border border-teal-800/50 p-10 rounded-[2rem] shadow-2xl relative z-10 text-center">
                     <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none rounded-[2rem]" />
@@ -368,7 +368,7 @@ export default function Home() {
     }
 
     return (
-        <div className="min-h-screen bg-teal-950 text-teal-50 flex overflow-hidden font-sans">
+        <div className="min-h-dvh bg-teal-950 text-teal-50 flex overflow-hidden font-sans">
             {/* Mobile Overlay */}
             {isMobileMenuOpen && (
                 <div 
@@ -453,7 +453,7 @@ export default function Home() {
                                     onChange={(e) => setNewTool(e.target.value)}
                                     onKeyDown={(e) => e.key === 'Enter' && newTool.trim() && handleAddTool([newTool.trim()])}
                                     placeholder="Add tool manually..."
-                                    className="flex-1 bg-teal-950/50 border border-teal-700/50 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-400 placeholder:text-teal-700/80 min-w-0"
+                                    className="flex-1 bg-teal-950/50 border border-teal-700/50 rounded-lg px-3 py-2 text-base sm:text-xs text-white focus:outline-none focus:border-teal-400 placeholder:text-teal-700/80 min-w-0"
                                 />
                                 <button
                                     onClick={() => newTool.trim() && handleAddTool([newTool.trim()])}
@@ -509,7 +509,7 @@ export default function Home() {
                     <div className="flex items-center gap-3">
                         <button 
                             onClick={() => setIsMobileMenuOpen(true)}
-                            className="text-teal-400 p-1 mr-2 hover:bg-teal-800/50 rounded-lg transition-colors"
+                            className="text-teal-400 p-2.5 mr-2 hover:bg-teal-800/50 rounded-lg transition-colors"
                         >
                             <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
                         </button>
@@ -557,7 +557,7 @@ export default function Home() {
                             <button
                                 onClick={flipCamera}
                                 title="Flip Camera"
-                                className="absolute top-3 right-3 p-2.5 bg-black/40 hover:bg-black/70 backdrop-blur-md rounded-full text-white transition-all hover:scale-110 active:scale-95 z-20 shadow-lg"
+                                className="absolute top-3 right-3 p-3 bg-black/40 hover:bg-black/70 backdrop-blur-md rounded-full text-white transition-all hover:scale-110 active:scale-95 z-20 shadow-lg"
                             >
                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -568,7 +568,7 @@ export default function Home() {
                 </div>
 
                 {/* Control Bar */}
-                <div className="h-32 bg-teal-950/80 backdrop-blur-2xl border-t border-teal-800/40 flex items-center justify-center px-6 relative z-20">
+                <div className="h-32 bg-teal-950/80 backdrop-blur-2xl border-t border-teal-800/40 flex items-center justify-center px-6 relative z-20 pb-[env(safe-area-inset-bottom)]">
                     <div className="absolute inset-0 bg-gradient-to-t from-teal-900/20 to-transparent pointer-events-none" />
                     <div className="flex gap-6 items-center relative z-10">
                         {!connected ? (

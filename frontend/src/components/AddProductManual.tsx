@@ -138,7 +138,7 @@ export default function AddProductManual() {
                     onChange={(e) => setProjectName(e.target.value)}
                     placeholder="Project name (e.g. Delta Kahn Faucet)"
                     disabled={isBusy}
-                    className="w-full bg-teal-950/50 border border-teal-700/50 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-400 placeholder:text-teal-700/80 disabled:opacity-50"
+                    className="w-full bg-teal-950/50 border border-teal-700/50 rounded-lg px-3 py-2 text-base sm:text-xs text-white focus:outline-none focus:border-teal-400 placeholder:text-teal-700/80 disabled:opacity-50"
                 />
                 <input
                     type="url"
@@ -146,7 +146,7 @@ export default function AddProductManual() {
                     onChange={(e) => setManualUrl(e.target.value)}
                     placeholder="Product manual URL (page or PDF link)"
                     disabled={isBusy}
-                    className="w-full bg-teal-950/50 border border-teal-700/50 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-teal-400 placeholder:text-teal-700/80 disabled:opacity-50"
+                    className="w-full bg-teal-950/50 border border-teal-700/50 rounded-lg px-3 py-2 text-base sm:text-xs text-white focus:outline-none focus:border-teal-400 placeholder:text-teal-700/80 disabled:opacity-50"
                 />
                 <button
                     type="submit"

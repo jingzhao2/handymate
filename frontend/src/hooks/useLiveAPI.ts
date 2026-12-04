@@ -20,6 +20,41 @@ export function useLiveAPI(experience: string = "Unknown", inventory: string[] =
     const videoIntervalRef = useRef<NodeJS.Timeout | null>(null);
     const facingModeRef = useRef<'user' | 'environment'>('user');
 
+    // Screen Wake Lock — keeps the phone screen awake during a call so Jing
+    // doesn't have to touch it with wet/dirty hands mid-repair. iOS releases
+    // the lock automatically when the tab is hidden, so we re-request it when
+    // she comes back. Unsupported browsers simply skip it.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const wakeLockRef = useRef<any>(null);
+
+    const requestWakeLock = async () => {
+        try {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const nav = navigator as any;
+            if ('wakeLock' in nav && !wakeLockRef.current) {
+                wakeLockRef.current = await nav.wakeLock.request('screen');
+                wakeLockRef.current.addEventListener('release', () => {
+                    wakeLockRef.current = null;
+                });
+            }
+        } catch {
+            // Wake Lock is a nice-to-have — never let it block a call
+        }
+    };
+
+    const releaseWakeLock = () => {
+        if (wakeLockRef.current) {
+            wakeLockRef.current.release().catch(() => {});
+            wakeLockRef.current = null;
+        }
+    };
+
+    const handleVisibilityChange = () => {
+        if (document.visibilityState === 'visible' && wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+            requestWakeLock();
+        }
+    };
+
     // Queue to hold incoming Gemini phonetic audio buffers so they play sequentially
     const audioQueueRef = useRef<AudioBuffer[]>([]);
     const isPlayingRef = useRef<boolean>(false);
@@ -50,6 +85,13 @@ export function useLiveAPI(experience: string = "Unknown", inventory: string[] =
         const audioCtx = audioContextRef.current;
         if (!audioCtx) return;
 
+        // iOS can suspend the context while the app is backgrounded or after an
+        // interruption (e.g. an incoming phone call) — nudge it back to
+        // 'running' before queueing audio, or playback silently never happens.
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+        }
+
         const binary = window.atob(base64Data);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) {
@@ -73,6 +115,8 @@ export function useLiveAPI(experience: string = "Unknown", inventory: string[] =
     }, []);
 
     const stopStreaming = useCallback(() => {
+        releaseWakeLock();
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
         if (videoIntervalRef.current) {
             clearInterval(videoIntervalRef.current);
             videoIntervalRef.current = null;
@@ -227,6 +271,8 @@ export function useLiveAPI(experience: string = "Unknown", inventory: string[] =
                 setIsConnecting(false);
                 transcriptRef.current = ""; // clear transcript on new call
                 console.log('Connected to backend WebSocket');
+                requestWakeLock();
+                document.addEventListener('visibilitychange', handleVisibilityChange);
                 startStreaming(newStream);
             };
 
